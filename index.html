@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlexiDeliver | Delivery, on your time</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <a href="#" class="brand" data-page="home">
+      <img src="logo.jpeg" alt="FlexiDeliver logo" class="logo">
+      <span>
+        <strong>FlexiDeliver</strong>
+        <small>Delivery, on your time</small>
+      </span>
+    </a>
+
+    <p class="menu-label">WORKSPACE</p>
+
+    <nav class="navigation">
+      <button class="nav-link active" data-page="home">
+        <span>⌂</span> Dashboard
+      </button>
+      <button class="nav-link" data-page="schedule">
+        <span>▦</span> Schedule
+      </button>
+      <button class="nav-link" data-page="tracking">
+        <span>⌖</span> Track your order
+      </button>
+      <button class="nav-link" data-page="messenger">
+        <span>✉</span> Messenger
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="support-card">
+        <span class="support-icon">?</span>
+        <strong>Need assistance?</strong>
+        <p>We're here to help with your deliveries.</p>
+        <button data-page="messenger" class="support-button">Contact support</button>
+      </div>
+
+      <div class="profile">
+        <div class="avatar">J</div>
+        <div>
+          <strong>Jennifer</strong>
+          <small>Personal account</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <span class="breadcrumb">Workspace /</span>
+        <strong id="pageTitle">Dashboard</strong>
+      </div>
+      <div class="top-actions">
+        <input id="searchOrders" type="search" placeholder="Search orders...">
+        <button class="icon-button" id="notificationButton" title="Notifications">♧</button>
+        <div class="avatar">J</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="home">
+      <div class="welcome">
+        <div>
+          <span class="eyebrow">YOUR DELIVERY SPACE</span>
+          <h1>Good day, Jennifer <span class="gold">✦</span></h1>
+          <p>Plan your deliveries and stay in control of every order.</p>
+        </div>
+        <button class="primary" data-page="schedule">+ Schedule a delivery</button>
+      </div>
+
+      <div class="stats">
+        <article class="stat">
+          <span>Total orders</span>
+          <strong>08</strong>
+          <small>Across shopping platforms</small>
+        </article>
+        <article class="stat">
+          <span>In transit</span>
+          <strong>02</strong>
+          <small>Currently on the way</small>
+        </article>
+        <article class="stat">
+          <span>Scheduled</span>
+          <strong id="scheduledCount">03</strong>
+          <small>Preferences saved</small>
+        </article>
+        <article class="stat">
+          <span>Delivered</span>
+          <strong>03</strong>
+          <small>Successfully received</small>
+        </article>
+      </div>
+
+      <div class="two-column">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Recent orders</h2>
+              <p>Your latest shopping deliveries</p>
+            </div>
+            <button class="text-button" data-page="tracking">View tracking →</button>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>ORDER</th>
+                  <th>PLATFORM</th>
+                  <th>STATUS</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable">
+                <tr>
+                  <td>FD-2048</td>
+                  <td>Meesho</td>
+                  <td><span class="status transit">In transit</span></td>
+                  <td><button class="small-button" data-page="tracking">Track</button></td>
+                </tr>
+                <tr>
+                  <td>FD-2051</td>
+                  <td>Flipkart</td>
+                  <td><span class="status scheduled">Scheduled</span></td>
+                  <td><button class="small-button" data-page="schedule">Plan</button></td>
+                </tr>
+                <tr>
+                  <td>FD-2058</td>
+                  <td>Amazon</td>
+                  <td><span class="status transit">In transit</span></td>
+                  <td><button class="small-button" data-page="tracking">Track</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Your availability</h2>
+              <p>Choose a convenient delivery time</p>
+            </div>
+          </div>
+          <div class="availability-box">
+            <div class="feature-icon">▦</div>
+            <div>
+              <strong>Delivery preferences</strong>
+              <p id="availabilitySummary">Set your preferred delivery time.</p>
+            </div>
+          </div>
+          <button class="secondary full" data-page="schedule">Manage schedule</button>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <h2>Quick actions</h2>
+        <p>Everything you need in one place</p>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick-card" data-page="schedule">
+          <span class="feature-icon">▦</span>
+          <strong>Schedule delivery</strong>
+          <small>Choose when you're available</small>
+          <span class="arrow">→</span>
+        </button>
+
+        <button class="quick-card" data-page="tracking">
+          <span class="feature-icon blue">⌖</span>
+          <strong>Track your order</strong>
+          <small>View your sample delivery map</small>
+          <span class="arrow">→</span>
+        </button>
+
+        <button class="quick-card" data-page="messenger">
+          <span class="feature-icon purple">✉</span>
+          <strong>Messenger</strong>
+          <small>Contact your delivery agent</small>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="page" id="schedule">
+      <div class="page-heading">
+        <span class="eyebrow">DELIVERY PLANNING</span>
+        <h1>Delivery schedule</h1>
+        <p>Tell FlexiDeliver when you can receive your orders.</p>
+      </div>
+
+      <article class="panel form-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Set your availability</h2>
+            <p>Save your preferred delivery date and time.</p>
+          </div>
+        </div>
+
+        <form id="scheduleForm">
+          <label for="scheduleOrder">Select order</label>
+          <select id="scheduleOrder" required>
+            <option value="FD-2048">FD-2048 · Meesho</option>
+            <option value="FD-2051">FD-2051 · Flipkart</option>
+            <option value="FD-2058">FD-2058 · Amazon</option>
+          </select>
+
+          <label for="scheduleDate">Preferred date</label>
+          <input type="date" id="scheduleDate" required>
+
+          <label for="scheduleTime">Preferred time</label>
+          <select id="scheduleTime" required>
+            <option value="">Choose a time slot</option>
+            <option>9 AM – 12 PM</option>
+            <option>12 PM – 3 PM</option>
+            <option>3 PM – 6 PM</option>
+            <option>6 PM – 9 PM</option>
+          </select>
+
+          <label for="scheduleNote">Delivery instructions</label>
+          <textarea id="scheduleNote" placeholder="Example: Please call before arriving."></textarea>
+
+          <button class="primary" type="submit">Save availability</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Saved schedules</h2>
+            <p>Your delivery preferences</p>
+          </div>
+        </div>
+        <div id="scheduleList" class="schedule-list">
+          <p class="empty">Your saved schedules will appear here.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- TRACKING -->
+    <section class="page" id="tracking">
+      <div class="page-heading heading-row">
+        <div>
+          <span class="eyebrow">DELIVERY EXPERIENCE</span>
+          <h1>Track your order</h1>
+          <p>See the sample delivery route and order status.</p>
+        </div>
+        <select id="trackingOrder">
+          <option value="FD-2048">FD-2048 · Meesho</option>
+          <option value="FD-2051">FD-2051 · Flipkart</option>
+          <option value="FD-2058">FD-2058 · Amazon</option>
+        </select>
+      </div>
+
+      <div class="tracking-grid">
+        <article class="panel map-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Delivery map</h2>
+              <p>Illustrative demo route</p>
+            </div>
+            <span class="demo-tag">DEMO</span>
+          </div>
+          <div id="deliveryMap"></div>
+          <div class="map-legend">
+            <span>● Delivery agent</span>
+            <span>● Destination</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Delivery details</h2>
+              <p id="trackingPlatform">Meesho order</p>
+            </div>
+          </div>
+
+          <div class="eta">
+            <small>ESTIMATED ARRIVAL</small>
+            <strong id="eta">25 min</strong>
+            <p id="trackingStatus">Your order is on the way.</p>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item done">
+              <span>✓</span>
+              <div><strong>Order confirmed</strong><small>Order placed successfully</small></div>
+            </div>
+            <div class="timeline-item done">
+              <span>✓</span>
+              <div><strong>Out for delivery</strong><small>Package handed to agent</small></div>
+            </div>
+            <div class="timeline-item current">
+              <span>3</span>
+              <div><strong>On the way</strong><small>Delivery is in progress</small></div>
+            </div>
+            <div class="timeline-item">
+              <span>4</span>
+              <div><strong>Delivered</strong><small>Awaiting delivery completion</small></div>
+            </div>
+          </div>
+
+          <button class="secondary full" data-page="messenger">Message delivery agent</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- MESSENGER -->
+    <section class="page" id="messenger">
+      <div class="page-heading">
+        <span class="eyebrow">DIRECT COMMUNICATION</span>
+        <h1>Messenger</h1>
+        <p>Send delivery instructions to your agent.</p>
+      </div>
+
+      <div class="messenger-grid">
+        <article class="panel chat-panel">
+          <div class="agent-header">
+            <div class="agent-avatar">RK</div>
+            <div>
+              <strong>Rahul Kumar</strong>
+              <small><span class="online"></span> Demo delivery agent</small>
+            </div>
+            <select id="chatOrder">
+              <option>FD-2048</option>
+              <option>FD-2051</option>
+              <option>FD-2058</option>
+            </select>
+          </div>
+
+          <div class="language-row">
+            <label for="chatLanguage">Chat language</label>
+            <select id="chatLanguage">
+              <option>English</option>
+              <option>Tamil</option>
+              <option>Telugu</option>
+              <option>Hindi</option>
+            </select>
+          </div>
+
+          <div class="messages" id="messages">
+            <div class="message received">
+              Hello! I'm your delivery agent. I'll be reaching your location soon.
+              <small>10:30 AM</small>
+            </div>
+            <div class="message sent">
+              Please call me before arriving.
+              <small>10:32 AM</small>
+            </div>
+          </div>
+
+          <div class="quick-replies">
+            <button data-message="Please call me before arriving.">Call before arrival</button>
+            <button data-message="Please leave the package at the door.">Leave at door</button>
+            <button data-message="I will be available in 15 minutes.">Available in 15 min</button>
+          </div>
+
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" placeholder="Type your message..." required>
+            <button class="send-button" type="submit">➤</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Delivery assistance</h2>
+              <p>Helpful communication tips</p>
+            </div>
+          </div>
+          <div class="help-item">
+            <span class="feature-icon">⌖</span>
+            <div><strong>Location instructions</strong><p>Share your preferred drop-off point.</p></div>
+          </div>
+          <div class="help-item">
+            <span class="feature-icon blue">◷</span>
+            <div><strong>Delivery timing</strong><p>Tell the agent when you will be available.</p></div>
+          </div>
+          <div class="help-item">
+            <span class="feature-icon purple">✉</span>
+            <div><strong>Order communication</strong><p>Send instructions for your delivery.</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
